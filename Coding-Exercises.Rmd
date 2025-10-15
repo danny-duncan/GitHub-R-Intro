@@ -1,0 +1,49 @@
+---
+title: "Coding-Exercises"
+author: "Daniel Duncan"
+date: "2025-10-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# Run setup script
+source("setup.R")
+```
+
+```{r}
+# Load in bison data
+data('knz_bison')
+
+# Create column that calculates age at obs.
+data <- knz_bison %>%
+  mutate(age = rec_year - animal_yob)
+```
+
+```{r}
+# Function that will filter data set on any user-specified weight threshold
+weight_filter <- function(x){
+  filter(data, animal_weight <= x)
+}
+```
+
+```{r}
+# Create a boxplot showing weight distribution between male and female bison
+ggplot(data, aes(x = animal_sex, y = animal_weight)) +
+  geom_boxplot()
+
+hist(data$animal_weight)
+```
+
+```{r}
+data %>% 
+  t_test(animal_weight ~ animal_sex, var.equal = F, detailed = T)
+
+data %>% 
+  levene_test(log(animal_weight) ~ animal_sex)
+```
+
+
