@@ -32,15 +32,23 @@ weight_filter <- function(x){
 
 ```{r}
 # Create a boxplot showing weight distribution between male and female bison
-ggplot(data, aes(x = animal_sex, y = animal_weight)) +
-  geom_boxplot()
-
-hist(data$animal_weight)
+data %>%
+  ggplot() +
+  geom_boxplot(aes(animal_sex, animal_weight)) +
+  labs(x = "Sex",
+       y = "Weight (lbs)",
+       title = "Weight Distribution by Sex") +
+  theme_classic()
 ```
 
 ```{r}
+# Conduct T-Test
 data %>% 
   t_test(animal_weight ~ animal_sex, var.equal = F, detailed = T)
+
+hist(data$animal_weight)
+
+hist(log(data$animal_weight))
 
 data %>% 
   levene_test(log(animal_weight) ~ animal_sex)
